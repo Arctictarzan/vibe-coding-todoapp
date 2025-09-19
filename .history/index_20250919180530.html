@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>할일 관리 앱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 할일 관리</h1>
+        </header>
+        
+        <div class="todo-input-section">
+            <div class="input-container">
+                <input type="text" id="todoInput" placeholder="새로운 할일을 입력하세요..." maxlength="100">
+                <button id="addBtn" class="add-btn">추가</button>
+            </div>
+        </div>
+        
+        <div class="todo-list-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">전체</button>
+                <button class="filter-btn" data-filter="active">진행중</button>
+                <button class="filter-btn" data-filter="completed">완료</button>
+            </div>
+            
+            <ul id="todoList" class="todo-list">
+                <!-- 할일 항목들이 여기에 동적으로 추가됩니다 -->
+            </ul>
+            
+            <div class="todo-stats">
+                <span id="todoCount">총 0개의 할일</span>
+                <button id="clearCompleted" class="clear-btn">완료된 항목 삭제</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

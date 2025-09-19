@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>할일 관리 앱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 할일 관리</h1>
+        </header>
+        
+        <div class="todo-input-section">
+            <div class="input-container">
+                <input type="text" id="todoInput" placeholder="새로운 할일을 입력하세요..." maxlength="100">
+                <button id="addBtn" class="add-btn">추가</button>
+            </div>
+        </div>
+        
+        <div class="todo-list-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">전체</button>
+                <button class="filter-btn" data-filter="active">진행중</button>
+                <button class="filter-btn" data-filter="completed">완료</button>
+            </div>
+            
+            <ul id="todoList" class="todo-list">
+                <!-- 할일 항목들이 여기에 동적으로 추가됩니다 -->
+            </ul>
+            
+            <div class="todo-stats">
+                <span id="todoCount">총 0개의 할일</span>
+                <button id="clearCompleted" class="clear-btn">완료된 항목 삭제</button>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+        import { getDatabase } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-database.js";
+        
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCjMvheZ78_AyldRDprXgeiqOvzeRxD00M",
+            authDomain: "todobackend-44a9e.firebaseapp.com",
+            databaseURL: "https://todobackend-44a9e-default-rtdb.firebaseio.com/",
+            projectId: "todobackend-44a9e",
+            storageBucket: "todobackend-44a9e.firebasestorage.app",
+            messagingSenderId: "646654364158",
+            appId: "1:646654364158:web:f596035564033ab8bc98af"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        
+        // Make Firebase available globally
+        window.firebaseApp = app;
+        window.firebaseDb = db;
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
